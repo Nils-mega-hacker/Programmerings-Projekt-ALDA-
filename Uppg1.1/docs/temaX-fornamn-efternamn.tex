@@ -1,0 +1,100 @@
+% The *FIRST* thing you should do is rename the file. While not
+% a strict requirement it is recommended that you rename it 
+% according to the format T[NUMBER]-theme-name.tex, e.g.
+% T1-linear-ds.tex. This makes it easier to spot if you accidently
+% for example upload the wrong file.
+
+% The format (A5) is selected to facilitate reading on small
+% devices and should NOT be changed. 
+
+\documentclass[a5paper,10pt,oneside]{article}
+
+\usepackage[swedish]{babel}
+
+\usepackage[T1]{fontenc}
+
+% The package "inputenc" lets us specify what character encoding
+% has been used to save the .tex file. Make sure you set it up
+% with the right character encoding, otherwise ÅÄÖ might look
+% wrong, or possibly the document won't compile at all.
+\usepackage[utf8]{inputenc}     % Behåll bara denna!
+
+\usepackage{listings}
+
+\def \lstlistingname {Kodexempel}
+\lstset{language=Java,tabsize=3,numbers=left,frame=L,floatplacement=hbtp}
+
+\usepackage{ifpdf}
+\ifpdf
+\usepackage[hidelinks]{hyperref}
+\else
+\usepackage{url}
+\fi
+
+% Change NR and TITLE below to appropriate values
+\title{Tema Linjära strukturer: Individuell uppgift}
+
+% Write the name and user namn for all participants in the group here.
+% Separate persons with \and
+\author{Nils Wiberg \url{Niwi7329}}
+
+\begin{document}
+
+% Do NOT change the title format in any way, especially not to place it on 
+% a separate page
+\maketitle
+
+% Here the actual report starts. Everything from here to the start of the
+% bibliography should, of course, be removed before you start writing your 
+% own text.
+
+\section{Jämförelse mellan datastrukturer}
+
+Kö och stack är exempel på listor med begränsad funktionalitet. Vad har de för begränsningar jämfört med vanliga listor? Varför är det bra att de har begränsningar?
+Hur skulle du implementera dem och varför skulle du implementera dem på det sättet?
+
+\subsection{Svar}
+Till skillnad från vanliga listor, som tillåter godtycklig insättning och åtkomst via index, är både köer och stackar begränsade till åtkomst i ändarna av samlingen. I en kö läggs element till sist och tas bort först (FIFO), medan en stack alltid tar bort det senast tillagda elementet (LIFO). Detta innebär att man inte kan nå ett godtyckligt element direkt, utan endast det som står på tur.
+
+Dessa begränsningar kan verka hämmande, men ger effektiva och enkla operationer. Vid metodanrop finns ingen anledning att ändra ordningen på anropen, vilket gör stackar lämpliga. Köer passar system där förfrågningar ska behandlas i den ordning de anländer, exempelvis väntesystem.
+
+Implementation kan göras antingen med arrayer eller länkade listor. En arraybaserad stack använder ett heltalsindex som pekar på nästa lediga plats. En kö kan implementeras med en cirkulär array och två index som håller reda på första och sista elementet. Dessa lösningar ger O(1)-operationer men har fast storlek.
+
+Om dynamisk storlek krävs används länkade listor. En kö behöver då referenser till första och sista noden, medan en stack endast behöver en referens till toppen. Valet av implementation beror främst på krav på storlek och minnesanvändning.
+
+---
+
+\section{Implementation av en länkad lista}
+
+Beskriv kortfattat hur implementation av de grundläggande operationerna add(index),
+remove(index) och get(index) kan göras i en enkellänkad lista. Vilka skillnader
+blir det i implementationen om listan är dubbellänkad? Vilka skillnader blir det i
+implementationen om listan använder så kallade ”sentinel”-noder (vaktposter).
+
+\subsection{Svar}
+I en enkellänkad lista innehåller varje nod en referens till nästa nod. För add(index) traverseras listan till noden före önskat index. Den nya nodens next sätts till föregående nods next, och föregående nods next uppdateras till den nya noden. För remove(index) länkas noden före index direkt till noden efter index, varpå den borttagna noden lämnas till garbage collectorn. För get(index) traverseras listan stegvis via next-referenser tills rätt nod nås.
+
+I en dubbellänkad lista har varje nod både next och previous. Vid add(index) måste både noden före och efter index uppdateras så att deras referenser pekar på den nya noden. Vid remove(index) länkas noden före och efter den borttagna direkt till varandra. Get(index) kan nu traversera listan antingen från början eller slutet.
+
+Med sentinel-noder införs extra noder i början och slutet av listan. Dessa innehåller inga data men gör att specialfall, som add eller remove vid index 0 eller vid slutet av listan, kan hanteras utan att kontrollera null-referenser.
+
+
+%If you don't want to copy the code into the document you can pull it directly from the source file instead:
+
+%\lstinputlisting{E:\\skola\\ALDA\\Java files\\Uppg1.1\\src\\main\\java\\org\\example\\Main.java}
+
+
+%Or you can pick out just a few selected lines:
+
+%\lstinputlisting[firstline=3, lastline=3]{E:\\skola\\ALDA\\Java files\\Uppg1.1\\src\\main\\java\\org\\example\\Main.java}
+
+
+%To quote a source you use \cite{Weiss}, or \cite[sid. 25]{Weiss}. Sources are kept in the file bibtex.bib.
+
+% Any material used should be properly referenced. This includes the course litterature.
+% Latex uses a reference management system called bibtex
+%\bibliographystyle{plain}
+%\bibliography{bibtex}
+%\bibdata{bibtex}
+
+\end{document}
